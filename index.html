@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LOUISIX — Born From The Dark</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#080808;
+  --panel:#141414;
+  --red:#a90019;
+  --silver:#c5c5c5;
+  --muted:#999;
+  --line:#303030;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:"Space Grotesk",Arial,sans-serif;
+  overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer;color:inherit}
+button:focus-visible,a:focus-visible,input:focus-visible{
+  outline:2px solid #e33;
+  outline-offset:3px;
+}
+button{border:0;background:none}
+img{display:block;width:100%;object-fit:cover}
+section{scroll-margin-top:100px}
+.wrap{width:min(1400px,92%);margin:auto}
+.gothic{font-family:Cinzel,Georgia,serif}
+.chrome{
+  background:linear-gradient(180deg,#fff 5%,#999 36%,#eee 52%,#555 78%,#ddd);
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+.eyebrow{
+  font-size:11px;letter-spacing:4px;
+  color:var(--silver);text-transform:uppercase;
+}
+.red{color:#e1243d}
+.nav{
+  position:fixed;z-index:20;
+  top:15px;left:50%;transform:translateX(-50%);
+  width:min(1450px,94%);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 22px;
+  border:1px solid #ffffff26;border-radius:16px;
+  background:#0a0a0ad9;backdrop-filter:blur(18px);
+}
+.logo{font-size:29px;font-weight:900;letter-spacing:2px}
+.navlinks,.actions{display:flex;align-items:center;gap:20px}
+.navlinks a,.nav button{
+  font-size:12px;text-transform:uppercase;letter-spacing:1px;
+}
+.navlinks a:hover,.nav button:hover{color:#e33}
+.counter{
+  display:inline-grid;place-items:center;
+  background:var(--red);border-radius:50%;
+  min-width:19px;height:19px;font-size:10px;
+}
+.hero{
+  min-height:100svh;position:relative;
+  display:flex;align-items:center;
+  background:
+    linear-gradient(90deg,#000d,#0007 55%,#0003),
+    linear-gradient(0deg,#080808,transparent 40%),
+    url('https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=2000&q=90') center 35%/cover;
+}
+.hero-content{padding:145px 0 100px}
+.hero h1{
+  font-size:clamp(62px,13vw,190px);
+  line-height:1;letter-spacing:-.055em;
+  font-weight:900;margin:20px 0;
+}
+.hero p{color:#ddd;max-width:480px;line-height:1.6}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:14px 24px;border:1px solid #fff;
+  font-size:12px;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;transition:.2s;
+}
+.btn:hover{filter:brightness(1.2)}
+.primary{background:#eee;color:#080808}
+.danger{background:var(--red);border-color:var(--red)}
+.outline{border-color:#777;background:#1118}
+.hero-buttons{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.ticker{
+  overflow:hidden;border-block:1px solid var(--line);
+  background:#101010;padding:15px 0;
+  white-space:nowrap;letter-spacing:5px;
+  font-size:12px;color:#ccc;text-align:center;
+}
+.section{padding:75px 0}
+.section-title{
+  font-size:clamp(32px,6vw,76px);
+  line-height:1.1;margin:10px 0 20px;
+}
+.section-head{
+  display:flex;justify-content:space-between;
+  align-items:end;gap:20px;flex-wrap:wrap;
+}
+.muted{color:var(--muted);font-size:14px;line-height:1.6}
+.countdown{display:flex;gap:8px;margin-top:10px}
+.time{
+  min-width:55px;padding:10px;
+  background:var(--panel);border:1px solid var(--line);
+  text-align:center;
+}
+.time b{display:block;font-size:23px}
+.time small{font-size:10px;color:var(--muted)}
+.toolbar{
+  display:flex;gap:12px;flex-wrap:wrap;
+  margin:25px 0;
+}
+.field{
+  background:var(--panel);border:1px solid var(--line);
+  color:white;padding:12px 14px;border-radius:4px;
+}
+.toolbar input{flex:1;min-width:150px}
+.products{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:22px;
+}
+.product{min-width:0}
+.product-photo{
+  position:relative;overflow:hidden;
+  aspect-ratio:3/4;background:#222;
+}
+.product-photo img{height:100%;transition:transform .5s}
+.product:hover img{transform:scale(1.045)}
+.product-number{
+  position:absolute;top:14px;left:14px;
+  background:#000b;padding:7px 10px;
+  font-size:11px;letter-spacing:2px;
+}
+.heart{
+  position:absolute;right:12px;top:12px;
+  width:38px;height:38px;border-radius:50%;
+  background:#111c;border:1px solid #fff6;font-size:22px;
+}
+.heart.active{color:#ff304c}
+.product-info{padding:16px 0}
+.product-info h3{font-size:19px;margin:5px 0}
+.product-info .price{color:var(--silver);margin:8px 0 15px}
+.product-info .btn{width:100%}
+.lookbook{
+  min-height:450px;display:flex;align-items:end;
+  background:
+    linear-gradient(0deg,#000e,#0002),
+    url('https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1800&q=85') center/cover;
+  padding:50px 5%;
+}
+.about{max-width:780px}
+.about p{font-size:18px;color:#bbb;line-height:1.7}
+footer{
+  padding:40px 0 95px;border-top:1px solid var(--line);
+}
+.overlay{
+  position:fixed;inset:0;z-index:40;
+  background:#000a;display:none;
+}
+.overlay.show{display:block}
+.drawer{
+  position:fixed;right:0;top:0;bottom:0;z-index:41;
+  width:min(440px,100%);background:#101010;
+  border-left:1px solid var(--line);
+  padding:22px;overflow:auto;
+  transform:translateX(100%);transition:transform .25s;
+}
+.drawer.open{transform:translateX(0)}
+.drawer-head{
+  display:flex;justify-content:space-between;align-items:center;
+  border-bottom:1px solid var(--line);padding-bottom:16px;
+  margin-bottom:20px;
+}
+.close{font-size:27px;line-height:1;padding:5px 10px}
+.drawer .btn{width:100%;margin-top:10px}
+.drawer img{max-height:350px}
+.cart-item{
+  display:flex;gap:14px;padding:14px 0;
+  border-bottom:1px solid var(--line);
+}
+.cart-item img{width:78px;height:100px}
+.qty{display:flex;align-items:center;gap:12px;margin-top:10px}
+.qty button{border:1px solid var(--line);width:28px;height:28px}
+.size-options{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.size-options button{
+  border:1px solid #555;padding:10px 16px;
+}
+.size-options .selected{background:#eee;color:#111}
+.total{
+  display:flex;justify-content:space-between;
+  margin:15px 0;font-weight:700;
+}
+.mobile-nav{display:none}
+.toast{
+  position:fixed;bottom:25px;left:50%;
+  transform:translateX(-50%);z-index:60;
+  background:#eee;color:#111;padding:12px 20px;
+  border-radius:8px;display:none;text-align:center;
+}
+@media(max-width:800px){
+  .navlinks{display:none}
+  .nav{padding:10px 14px}
+  .logo{font-size:23px}
+  .actions{gap:12px}
+  .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product-info h3{font-size:15px}
+  .product-info .btn{padding:10px 5px;font-size:10px}
+  .section{padding:48px 0}
+  .mobile-nav{
+    display:flex;position:fixed;z-index:19;
+    bottom:0;left:0;right:0;justify-content:space-around;
+    padding:13px 4px calc(13px + env(safe-area-inset-bottom));
+    background:#0c0c0cf2;backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+  }
+  .mobile-nav a,.mobile-nav button{font-size:11px}
+  .toast{bottom:75px}
+  .hero{background-position:center}
+  .lookbook{min-height:350px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="nav">
+  <a href="#home" class="logo gothic chrome">LOUISIX</a>
+  <div class="navlinks">
+    <a href="#home">Home</a>
+    <a href="#collection">Collection</a>
+    <a href="#lookbook">Lookbook</a>
+    <a href="#about">About</a>
+  </div>
+  <div class="actions">
+    <button onclick="openWishlist()" aria-label="Wishlist">
+      ♡ <span id="wishCount">0</span>
+    </button>
+    <button onclick="openCart()">
+      Bag <span class="counter" id="bagCount">0</span>
+    </button>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+  <div class="wrap hero-content">
+    <div class="eyebrow">LOUISIX / Underground Streetwear</div>
+    <h1 class="gothic chrome">LOUISIX</h1>
+    <div class="eyebrow red">Born From The Dark</div>
+    <p style="margin-top:18px">
+      Gothic luxury. Underground culture. Timeless silhouettes.
+      Discover the LOUISIX collection.
+    </p>
+    <div class="hero-buttons">
+      <a class="btn primary" href="#collection">Shop collection ↗</a>
+      <a class="btn outline" href="#lookbook">Explore lookbook</a>
+    </div>
+  </div>
+</section>
+
+<div class="ticker">
+  LOUISIX ✦ BORN FROM THE DARK ✦ GOTHIC LUXURY ✦ UNDERGROUND Y2K
+</div>
+
+<section class="section wrap" id="collection">
+  <div class="section-head">
+    <div>
+      <div class="eyebrow red">01 / The collection</div>
+      <h2 class="section-title gothic">Shop The Drop</h2>
+    </div>
+    <div>
+      <div class="eyebrow">Next drop countdown</div>
+      <div class="countdown">
+        <div class="time"><b id="days">00</b><small>DAYS</small></div>
+        <div class="time"><b id="hours">00</b><small>HRS</small></div>
+        <div class="time"><b id="minutes">00</b><small>MIN</small></div>
+        <div class="time"><b id="seconds">00</b><small>SEC</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <input class="field" id="search" placeholder="Search products..." aria-label="Cari produk">
+    <select class="field" id="category" aria-label="Kategori">
+      <option value="All">All categories</option>
+      <option value="T-Shirt">T-Shirt</option>
+      <option value="Hoodie">Hoodie</option>
+      <option value="Pants">Pants</option>
+    </select>
+    <select class="field" id="sort" aria-label="Urutkan">
+      <option value="default">Featured</option>
+      <option value="low">Price: Low to High</option>
+      <option value="high">Price: High to Low</option>
+    </select>
+  </div>
+
+  <div class="products" id="products"></div>
+</section>
+
+<section class="lookbook" id="lookbook">
+  <div>
+    <div class="eyebrow">02 / Visual archive</div>
+    <h2 class="section-title gothic chrome">Lookbook</h2>
+    <a href="#collection" class="btn outline">Explore collection</a>
+  </div>
+</section>
+
+<section class="section wrap" id="about">
+  <div class="about">
+    <div class="eyebrow red">03 / Our identity</div>
+    <h2 class="section-title gothic">About LOUISIX</h2>
+    <p>
+      LOUISIX adalah konsep fashion streetwear yang menggabungkan
+      estetika gothic luxury, dark academia, dan underground Y2K.
+      Identitas visualnya dibangun melalui warna gelap, detail chrome,
+      siluet oversized, dan karakter yang kuat.
+    </p>
+    <p class="eyebrow red" style="margin-top:22px">Born From The Dark</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo gothic chrome">LOUISIX</div>
+    <p class="muted">© 2026 LOUISIX. All rights reserved.</p>
+  </div>
+</footer>
+
+<div class="mobile-nav">
+  <a href="#home">Home</a>
+  <a href="#collection">Shop</a>
+  <button onclick="openWishlist()">Wishlist</button>
+  <button onclick="openCart()">Bag</button>
+</div>
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<aside class="drawer" id="drawer" role="dialog"
+  aria-modal="true" aria-label="Shopping panel">
+  <div class="drawer-head">
+    <h2 class="gothic" id="drawerTitle">Shopping Bag</h2>
+    <button class="close" onclick="closeDrawer()" aria-label="Tutup">×</button>
+  </div>
+  <div id="drawerContent"></div>
+</aside>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+// ========================
+// PRODUCT DATABASE
+// ========================
+const products = [
+  {
+    id:"bl0ck",
+    name:"LOUISIX - BL0CK T-Shirt",
+    category:"T-Shirt",
+    price:249000,
+    image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=900&q=85",
+    sizes:["S","M","L","XL"],
+    description:"Oversized streetwear tee with a relaxed silhouette."
+  },
+  {
+    id:"vertigo",
+    name:"LOUISIX - Vertigo Hoodie",
+    category:"Hoodie",
+    price:399000,
+    image:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=900&q=85",
+    sizes:["S","M","L","XL"],
+    description:"Heavy streetwear hoodie with a bold oversized fit."
+  },
+  {
+    id:"zero",
+    name:"LOUISIX - 0 Pants",
+    category:"Pants",
+    price:299000,
+    image:"https://images.unsplash.com/photo-1542272604-787c3835535d?w=900&q=85",
+    sizes:["S","M","L","XL"],
+    description:"Relaxed baggy pants inspired by underground Y2K."
+  }
+];
+
+const WHATSAPP = "6282174624734";
+const PROMO = "LOUISIX10";
+const DROP_DATE = "2027-01-01T00:00:00+07:00";
+
+const $ = id => document.getElementById(id);
+const money = n => "Rp" + Number(n).toLocaleString("id-ID");
+const findProduct = id => products.find(p => p.id === id);
+
+function load(key,fallback){
+  try{
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+  }catch(e){return fallback}
+}
+function save(key,value){
+  try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}
+}
+
+let bag = load("louisix_bag",[]);
+let wishlist = load("louisix_wishlist",[]);
+let promo = load("louisix_promo",false);
+let selectedSize = "";
+let activeProduct = null;
+let toastTimer;
+
+if(!Array.isArray(bag)) bag=[];
+if(!Array.isArray(wishlist)) wishlist=[];
+
+bag = bag.filter(i =>
+  i && findProduct(i.id) &&
+  findProduct(i.id).sizes.includes(i.size) &&
+  Number.isInteger(i.qty) && i.qty>0
+);
+wishlist = wishlist.filter(id => findProduct(id));
+
+function persist(){
+  save("louisix_bag",bag);
+  save("louisix_wishlist",wishlist);
+  save("louisix_promo",promo);
+  $("bagCount").textContent = bag.reduce((s,i)=>s+i.qty,0);
+  $("wishCount").textContent = wishlist.length;
+}
+
+function notify(message){
+  $("toast").textContent=message;
+  $("toast").style.display="block";
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>$("toast").style.display="none",2200);
+}
+
+// ========================
+// PRODUCT GRID
+// ========================
+function renderProducts(){
+  const q=$("search").value.toLowerCase().trim();
+  const cat=$("category").value;
+  const sort=$("sort").value;
+
+  let list=products.filter(p =>
+    p.name.toLowerCase().includes(q) &&
+    (cat==="All" || p.category===cat)
+  );
+
+  if(sort==="low") list.sort((a,b)=>a.price-b.price);
+  if(sort==="high") list.sort((a,b)=>b.price-a.price);
+
+  $("products").innerHTML=list.length ? list.map(p=>`
+    <article class="product">
+      <div class="product-photo">
+        <img src="${p.image}" alt="${p.name}" loading="lazy">
+        <span class="product-number">
+          NO. ${String(products.indexOf(p)+1).padStart(2,"0")}
+        </span>
+        <button class="heart ${wishlist.includes(p.id)?"active":""}"
+          onclick="toggleWish('${p.id}')"
+          aria-label="Toggle wishlist">
+          ${wishlist.includes(p.id)?"♥":"♡"}
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="eyebrow">${p.category}</div>
+        <h3>${p.name}</h3>
+        <div class="price">${money(p.price)}</div>
+        <button class="btn outline" onclick="quickView('${p.id}')">
+          Quick view ↗
+        </button>
+      </div>
+    </article>
+  `).join("") : '<p class="muted">Produk tidak ditemukan.</p>';
+}
+
+$("search").addEventListener("input",renderProducts);
+$("category").addEventListener("change",renderProducts);
+$("sort").addEventListener("change",renderProducts);
+
+// ========================
+// DRAWER
+// ========================
+function showDrawer(title,html){
+  $("drawerTitle").textContent=title;
+  $("drawerContent").innerHTML=html;
+  $("overlay").classList.add("show");
+  $("drawer").classList.add("open");
+  document.body.classList.add("lock");
+  $("drawer").scrollTop=0;
+}
+function closeDrawer(){
+  $("overlay").classList.remove("show");
+  $("drawer").classList.remove("open");
+  document.body.classList.remove("lock");
+}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape") closeDrawer();
+});
+
+// ========================
+// QUICK VIEW & SIZE
+// ========================
+function quickView(id){
+  const p=findProduct(id);
+  if(!p)return;
+  activeProduct=id;
+  selectedSize="";
+  showDrawer("Product Details",`
+    <img src="${p.image}" alt="${p.name}">
+    <p class="eyebrow" style="margin-top:18px">${p.category}</p>
+    <h2 class="gothic" style="margin:10px 0">${p.name}</h2>
+    <h3>${money(p.price)}</h3>
+    <p class="muted" style="margin:12px 0">${p.description}</p>
+    <p class="eyebrow">Select size</p>
+    <div class="size-options">
+      ${p.sizes.map(s=>`
+        <button onclick="chooseSize('${s}',this)">${s}</button>
+      `).join("")}
+    </div>
+    <button class="btn primary" onclick="addToBag()">Add to bag</button>
+    <button class="btn outline" onclick="toggleWish('${p.id}');openWishlist()">
+      Wishlist ♡
+    </button>
+  `);
+}
+function chooseSize(size,el){
+  selectedSize=size;
+  document.querySelectorAll(".size-options button")
+    .forEach(b=>b.classList.remove("selected"));
+  el.classList.add("selected");
+}
+function addToBag(){
+  const p=findProduct(activeProduct);
+  if(!p)return;
+  if(!p.sizes.includes(selectedSize)){
+    notify("Pilih ukuran terlebih dahulu.");
+    return;
+  }
+  const item=bag.find(i=>i.id===p.id && i.size===selectedSize);
+  if(item)item.qty++;
+  else bag.push({id:p.id,size:selectedSize,qty:1});
+  persist();
+  notify("Produk masuk ke shopping bag.");
+  openCart();
+}
+
+// ========================
+// WISHLIST
+// ========================
+function toggleWish(id){
+  if(wishlist.includes(id)){
+    wishlist=wishlist.filter(x=>x!==id);
+    notify("Dihapus dari wishlist.");
+  }else{
+    wishlist.push(id);
+    notify("Disimpan ke wishlist.");
+  }
+  persist();
+  renderProducts();
+}
+function openWishlist(){
+  const html=wishlist.map(id=>{
+    const p=findProduct(id);
+    return `
+      <div class="cart-item">
+        <img src="${p.image}" alt="">
+        <div>
+          <h3>${p.name}</h3>
+          <p class="muted">${money(p.price)}</p>
+          <button class="btn outline" onclick="quickView('${id}')">View</button>
+          <button onclick="toggleWish('${id}');openWishlist()">Remove</button>
+        </div>
+      </div>`;
+  }).join("");
+  showDrawer("Wishlist",html || '<p class="muted">Wishlist masih kosong.</p>');
+}
+
+// ========================
+// CART & PROMO
+// ========================
+function subtotal(){
+  return bag.reduce((sum,i)=>sum+findProduct(i.id).price*i.qty,0);
+}
+function discount(){
+  return promo ? Math.round(subtotal()*0.1) : 0;
+}
+function total(){
+  return subtotal()-discount();
+}
+function changeQty(index,delta){
+  if(!bag[index])return;
+  bag[index].qty+=delta;
+  if(bag[index].qty<=0)bag.splice(index,1);
+  persist();
+  openCart();
+}
+function applyPromo(){
+  const code=$("promoInput").value.trim().toUpperCase();
+  promo=code===PROMO;
+  persist();
+  openCart();
+  notify(promo?"Diskon 10% berhasil.":"Kode voucher tidak valid.");
+}
+function openCart(){
+  if(!bag.length){
+    showDrawer("Shopping Bag",`
+      <p class="muted">Keranjang kamu masih kosong.</p>
+      <button class="btn primary" onclick="closeDrawer()">Continue shopping</button>
+    `);
+    return;
+  }
+
+  showDrawer("Shopping Bag",`
+    ${bag.map((i,index)=>{
+      const p=findProduct(i.id);
+      return `
+        <div class="cart-item">
+          <img src="${p.image}" alt="${p.name}">
+          <div>
+            <h3>${p.name}</h3>
+            <p class="muted">Size: ${i.size}</p>
+            <p>${money(p.price*i.qty)}</p>
+            <div class="qty">
+              <button onclick="changeQty(${index},-1)">−</button>
+              <span>${i.qty}</span>
+              <button onclick="changeQty(${index},1)">+</button>
+            </div>
+          </div>
+        </div>`;
+    }).join("")}
+
+    <div style="margin:20px 0">
+      <label class="eyebrow" for="promoInput">Voucher code</label>
+      <input class="field" id="promoInput"
+        placeholder="Enter voucher"
+        value="${promo?PROMO:""}"
+        style="width:100%;margin-top:8px">
+      <button class="btn outline" onclick="applyPromo()">Apply voucher</button>
+    </div>
+
+    <div class="total">
+      <span>Subtotal</span><span>${money(subtotal())}</span>
+    </div>
+    <div class="total red">
+      <span>Discount</span><span>−${money(discount())}</span>
+    </div>
+    <div class="total">
+      <span>Total</span><span>${money(total())}</span>
+    </div>
+    <p class="muted">Ongkir dan ketersediaan stok dikonfirmasi melalui WhatsApp.</p>
+    <button class="btn danger" onclick="checkoutWhatsApp()">
+      Checkout via WhatsApp ↗
+    </button>
+    <button class="btn outline" onclick="closeDrawer()">Continue shopping</button>
+  `);
+}
+
+// ========================
+// WHATSAPP CHECKOUT
+// ========================
+function checkoutWhatsApp(){
+  if(!bag.length)return;
+
+  const lines=[
+    "Halo LOUISIX, saya ingin memesan produk berikut:",
+    "",
+    ...bag.map((i,index)=>{
+      const p=findProduct(i.id);
+      return `${index+1}. ${p.name}\nSize: ${i.size}\nQty: ${i.qty}\nSubtotal: ${money(p.price*i.qty)}\n`;
+    }),
+    `Subtotal: ${money(subtotal())}`,
+    `Voucher: ${promo?PROMO:"Tidak digunakan"}`,
+    `Diskon: ${money(discount())}`,
+    `Total: ${money(total())}`,
+    "",
+    "Nama:",
+    "Kota:",
+    "Alamat pengiriman:",
+    "",
+    "Mohon konfirmasi stok, ongkir, dan metode pembayaran. Terima kasih."
+  ];
+
+  const url=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(lines.join("\n"))}`;
+  window.open(url,"_blank","noopener,noreferrer");
+}
+
+// ========================
+// COUNTDOWN
+// ========================
+function updateCountdown(){
+  const diff=Math.max(0,new Date(DROP_DATE).getTime()-Date.now());
+  const values={
+    days:Math.floor(diff/86400000),
+    hours:Math.floor(diff/3600000)%24,
+    minutes:Math.floor(diff/60000)%60,
+    seconds:Math.floor(diff/1000)%60
+  };
+  Object.entries(values).forEach(([id,value])=>{
+    $(id).textContent=String(value).padStart(2,"0");
+  });
+}
+persist();
+renderProducts();
+updateCountdown();
+setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
